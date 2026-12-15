@@ -133,7 +133,9 @@ classes cannot be brought back. The Zoom plugin's own data is not touched.
 
 *Site administration > Reports > System status* shows two checks: that the attendance sync has run
 in the last three hours, and that the Zoom plugin's *Get meeting reports* task is enabled and has
-fetched reports recently (Zoom keeps them for about 30 days).
+fetched reports recently. Zoom's reports go back about six months, but one request covers at most
+one month, so after a longer gap fetch the missing days in steps with the Zoom plugin's
+`cli/get_meeting_report.php`.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design, including the
 verified behaviour of mod_zoom it relies on.

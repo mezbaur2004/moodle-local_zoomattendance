@@ -1,5 +1,13 @@
 # Changes
 
+## 0.8.1 (2026121500)
+
+- **Zoom's reports go back about six months, not 30 days.** The *Zoom meeting reports* check on the
+  System status page said that classes older than 30 days would never have attendance. They can
+  still be fetched. Zoom gives at most one month of reports per request, so after a longer gap
+  fetch the missing days in steps with the Zoom plugin's `cli/get_meeting_report.php`. Only the
+  texts changed: the check still turns into an error after 25 days.
+
 ## 0.8.0 (2026112700)
 
 - **Classes not held no longer count as absent by default.** A scheduled class with no Zoom
