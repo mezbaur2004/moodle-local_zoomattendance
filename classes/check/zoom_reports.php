@@ -28,14 +28,15 @@ use core\check\result;
 
 /**
  * Whether mod_zoom's "Get meeting reports" task is enabled and has fetched reports recently.
- * Attendance only comes from those reports, and Zoom keeps them for about 30 days.
+ * Attendance only comes from those reports. Zoom's reports go back about six months, but one request
+ * covers at most one month, and the task asks for everything since its last run at once.
  */
 class zoom_reports extends \core\check\check {
     /** @var string mod_zoom's report task. */
     public const TASK = '\\mod_zoom\\task\\get_meeting_reports';
     /** @var int Seconds after which old reports are a warning. */
     public const LATE = 2 * DAYSECS;
-    /** @var int Seconds after which old reports are an error: Zoom starts dropping them. */
+    /** @var int Seconds after which old reports are an error: the gap nears the month one request covers. */
     public const LOST = 25 * DAYSECS;
 
     /**
